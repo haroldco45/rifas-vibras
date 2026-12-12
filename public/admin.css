@@ -1,0 +1,82 @@
+.login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.login-box { width: min(400px, 100%); text-align: center; background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 28px 22px; }
+.login-box h1 { font-size: 28px; margin: 16px 0 6px; }
+.login-box input { width: 100%; padding: 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--txt); font: inherit; font-size: 16px; margin-top: 10px; }
+.ancho { width: 100%; margin-top: 6px; }
+.volver { display: inline-block; margin-top: 16px; color: var(--muted); }
+
+.panel { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+.ph { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ph-k { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .12em; }
+.ph h1 { margin: 2px 0 0; font-size: 30px; }
+.ph-b { display: flex; gap: 8px; }
+.ph-b .btn-sec { text-decoration: none; padding: 10px 14px; font-size: 14px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0; }
+.st { background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.st small { color: var(--muted); display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.st b { font-size: 26px; display: block; margin-top: 4px; }
+.st .barra-p { height: 6px; background: var(--bg); border-radius: 9px; margin-top: 8px; overflow: hidden; }
+.st .barra-p i { display: block; height: 100%; background: linear-gradient(90deg, var(--verde), var(--oro)); border-radius: 9px; transition: width .6s; }
+.st.v b { color: var(--verde); }
+.st.o b { color: var(--oro); }
+
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; }
+.tabs button { background: none; border: 0; color: var(--muted); font-weight: 700; font-size: 15px; padding: 12px 14px; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+.tabs button.on { color: var(--txt); border-bottom-color: var(--verde); }
+
+.barra-f { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.barra-f input, .barra-f select { flex: 1; min-width: 160px; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--txt); font: inherit; }
+.barra-f select { flex: 0 0 auto; }
+.tabla-w { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabla th { text-align: left; color: var(--muted); font-weight: 600; padding: 10px; background: var(--bg2); position: sticky; top: 0; }
+.tabla td { padding: 9px 10px; border-top: 1px solid rgba(255,255,255,.06); vertical-align: middle; }
+.tabla tr:hover td { background: rgba(255,255,255,.03); }
+.tabla .n { font-size: 20px; font-weight: 900; color: var(--oro); }
+.tabla a { color: #8fd8ff; }
+.acc-b { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.acc-b button, .acc-b a { font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--txt); cursor: pointer; text-decoration: none; font-weight: 600; }
+.acc-b .pagar { background: var(--verde); color: #04261a; border-color: var(--verde); }
+.acc-b .lib { color: var(--rojo); }
+.vieja { color: var(--rojo); font-size: 12px; display: block; }
+
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+fieldset { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 16px; background: rgba(15,31,68,.6); margin: 0; }
+legend { font-weight: 800; padding: 0 6px; }
+fieldset label { display: block; font-size: 13px; color: var(--muted); margin-top: 10px; }
+fieldset input, fieldset select { display: block; width: 100%; margin-top: 4px; padding: 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--txt); font: inherit; font-size: 15px; }
+fieldset input[type=file] { padding: 8px; }
+.check { display: flex !important; align-items: center; gap: 8px; color: var(--txt) !important; }
+.check input { width: auto; margin: 0; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.premio-f { display: grid; grid-template-columns: auto 1fr 130px; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.06); }
+.premio-f input[type=checkbox] { width: 18px; height: 18px; }
+.premio-f input[type=number] { margin: 0; }
+.premio-f span { font-size: 14px; }
+.guardar { grid-column: 1 / -1; text-align: right; position: sticky; bottom: 10px; }
+.foto-prev { width: 100%; max-height: 200px; object-fit: cover; border-radius: 12px; margin: 8px 0; }
+
+.res-box { max-width: 640px; }
+.res-in { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+.res-in input { width: 150px; font-size: 32px; font-weight: 900; letter-spacing: .15em; text-align: center; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--oro); font-family: inherit; }
+.gan { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 8px; flex-wrap: wrap; }
+.gan .n { font-size: 30px; font-weight: 900; color: var(--oro); }
+.gan .v { color: var(--verde); font-weight: 800; font-size: 20px; }
+
+.herr { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.h-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.h-card h3 { margin: 0 0 6px; }
+.h-card input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--txt); font: inherit; margin-bottom: 8px; }
+.h-card.peligro { border-color: rgba(255,107,107,.5); }
+.rec { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.06); }
+.rec a { background: #25d366; color: #052e14; padding: 7px 12px; border-radius: 9px; text-decoration: none; font-weight: 700; font-size: 13px; }
+
+.print { display: none; }
+@media print {
+  body.admin > *:not(.print) { display: none !important; }
+  .print { display: block !important; color: #000; font-family: Arial, sans-serif; }
+  .print table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .print td, .print th { border: 1px solid #999; padding: 3px 5px; text-align: left; }
+  body { background: #fff; }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrar rifa — Rifas Vibras</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a1530">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=1">
+  <link rel="stylesheet" href="/admin.css?v=1">
+</head>
+<body class="admin">
+  <div class="bg-glow"></div>
+
+  <section id="login" class="login">
+    <div class="login-box">
+      <div class="badge">RIFAS VIBRAS</div>
+      <h1 id="loginTitulo">Entrar como administrador</h1>
+      <p class="muted" id="loginTexto">Escribe la clave del administrador.</p>
+      <form id="formLogin">
+        <input type="password" id="clave" placeholder="Clave" autocomplete="current-password" required>
+        <input type="password" id="clave2" placeholder="Repite la clave" hidden autocomplete="new-password">
+        <p class="err" id="errLogin"></p>
+        <button class="btn-pri ancho" id="btnLogin">Entrar</button>
+      </form>
+      <a class="volver" href="/">Volver a la rifa</a>
+    </div>
+  </section>
+
+  <main id="panel" class="panel" hidden>
+    <header class="ph">
+      <div>
+        <div class="ph-k">Panel de la rifa</div>
+        <h1 id="phNombre">Rifa</h1>
+      </div>
+      <div class="ph-b">
+        <a class="btn-sec" href="/" target="_blank">Ver rifa</a>
+        <button class="btn-sec" id="btnSalir">Salir</button>
+      </div>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <nav class="tabs" id="tabs">
+      <button class="on" data-tab="ventas">Ventas</button>
+      <button data-tab="config">Configuración</button>
+      <button data-tab="resultado">Resultado</button>
+      <button data-tab="herr">Herramientas</button>
+    </nav>
+
+    <!-- VENTAS -->
+    <section class="tab" id="tab-ventas">
+      <div class="barra-f">
+        <input id="fBuscar" placeholder="Buscar por número, nombre, WhatsApp o ciudad">
+        <select id="fEstado">
+          <option value="">Todos</option>
+          <option value="sep">Por pagar</option>
+          <option value="pag">Pagados</option>
+        </select>
+        <button class="btn-pri" id="btnVender">Venta directa</button>
+      </div>
+      <div class="tabla-w">
+        <table class="tabla">
+          <thead><tr><th>N.º</th><th>Cliente</th><th>WhatsApp</th><th>Ciudad</th><th>Separado</th><th>Estado</th><th></th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="vacio" hidden>Todavía no hay números separados.</p>
+    </section>
+
+    <!-- CONFIG -->
+    <section class="tab" id="tab-config" hidden>
+      <form id="formConfig" class="form-grid">
+        <fieldset>
+          <legend>La rifa</legend>
+          <label>Nombre de la rifa<input name="nombre" maxlength="60"></label>
+          <label>Título grande<input name="subtitulo" maxlength="60" placeholder="Rifa de 2 cifras"></label>
+          <label>Cifras
+            <select name="cifras"><option value="2">2 cifras (00 a 99)</option><option value="3">3 cifras (000 a 999)</option></select>
+          </label>
+          <label>Valor de la boleta<input name="valor" type="number" min="0" step="500"></label>
+          <label>Lotería<input name="loteria" maxlength="60"></label>
+          <div class="dos">
+            <label>Fecha del sorteo<input name="fechaSorteo" type="date"></label>
+            <label>Hora (Colombia)<input name="horaSorteo" type="time"></label>
+          </div>
+          <label class="check"><input type="checkbox" name="abierta"> Venta abierta</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Premios</legend>
+          <p class="muted small">Ejemplo con la lotería 6237.</p>
+          <div id="premiosForm"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pagos y contacto</legend>
+          <label>Nequi<input name="nequi" maxlength="20" placeholder="322 000 0000"></label>
+          <label>Llave Bre-B<input name="breb" maxlength="40"></label>
+          <label>Titular de la cuenta<input name="titular" maxlength="60"></label>
+          <label>Otro medio de pago (opcional)<input name="otro" maxlength="120" placeholder="Daviplata, Bancolombia..."></label>
+          <label>WhatsApp para comprobantes<input name="whatsapp" maxlength="15" inputmode="tel" placeholder="3500000000"></label>
+          <label>Responsable de la rifa<input name="responsable" maxlength="60"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Foto del premio</legend>
+          <p class="muted small">Sale arriba en la rifa. Usa una foto real del premio (moto, mercado, dinero, etc.).</p>
+          <img id="fotoPrev" class="foto-prev" alt="" hidden>
+          <input type="file" id="fotoFile" accept="image/*">
+          <button type="button" class="btn-txt" id="btnQuitarFoto">Quitar foto</button>
+        </fieldset>
+
+        <div class="guardar"><button class="btn-pri" id="btnGuardar">Guardar cambios</button></div>
+      </form>
+    </section>
+
+    <!-- RESULTADO -->
+    <section class="tab" id="tab-resultado" hidden>
+      <div class="res-box">
+        <h2>Resultado de la lotería</h2>
+        <p class="muted">Escribe las 4 cifras del premio mayor. La rifa muestra los ganadores y se cierra la venta.</p>
+        <div class="res-in">
+          <input id="resultado" inputmode="numeric" maxlength="4" placeholder="0000">
+          <button class="btn-pri" id="btnResultado">Publicar resultado</button>
+          <button class="btn-sec" id="btnBorrarRes">Borrar resultado</button>
+        </div>
+        <div id="ganadores"></div>
+      </div>
+    </section>
+
+    <!-- HERRAMIENTAS -->
+    <section class="tab" id="tab-herr" hidden>
+      <div class="herr">
+        <div class="h-card"><h3>Lista para imprimir</h3><p class="muted">Todos los números con su cliente y estado.</p><button class="btn-sec" id="btnImprimir">Imprimir</button></div>
+        <div class="h-card"><h3>Descargar Excel (CSV)</h3><p class="muted">Copia de seguridad de las ventas.</p><button class="btn-sec" id="btnCsv">Descargar</button></div>
+        <div class="h-card"><h3>Recordar pagos</h3><p class="muted">Abre WhatsApp con cada cliente que no ha pagado.</p><button class="btn-sec" id="btnRecordar">Ver lista</button></div>
+        <div class="h-card"><h3>Cambiar clave</h3><input type="password" id="nuevaClave" placeholder="Nueva clave"><button class="btn-sec" id="btnClave">Cambiar</button></div>
+        <div class="h-card peligro"><h3>Nueva rifa</h3><p class="muted">Borra todos los números vendidos y el resultado. Guarda primero el CSV.</p><button class="btn-peligro" id="btnReiniciar">Empezar rifa nueva</button></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlgVender" class="dlg">
+    <form id="formVender">
+      <h3>Venta directa</h3>
+      <label>Número<input name="numero" inputmode="numeric" maxlength="3" required></label>
+      <label>Nombre<input name="nombre" maxlength="60"></label>
+      <label>WhatsApp<input name="whatsapp" maxlength="15" inputmode="tel"></label>
+      <label>Ciudad<input name="ciudad" maxlength="40"></label>
+      <label class="check"><input type="checkbox" name="pagado" checked> Ya pagó</label>
+      <p class="err" id="errVender"></p>
+      <div class="dlg-b"><button type="button" class="btn-sec" id="cancelVender">Cancelar</button><button class="btn-pri">Guardar</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgRecordar" class="dlg dlg-grande"><h3>Clientes por pagar</h3><div id="recordarLista"></div><div class="dlg-b"><button class="btn-sec" onclick="this.closest('dialog').close()">Cerrar</button></div></dialog>
+
+  <div class="toast" id="toast" hidden></div>
+  <div id="print" class="print"></div>
+  <script src="/admin.js?v=1"></script>
+</body>
+</html>

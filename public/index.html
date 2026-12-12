@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rifas Vibras — Elige tu número</title>
+  <meta name="description" content="Rifa de 2 cifras con la lotería. Elige tu número, sepáralo y paga por Nequi o Bre-B. 3 oportunidades de ganar.">
+  <meta name="theme-color" content="#0a1530">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rifas-vibras.netlify.app/">
+  <meta property="og:title" content="Rifas Vibras — Elige tu número">
+  <meta property="og:description" content="Rifa de 2 cifras con la lotería. 3 oportunidades de ganar. Separa tu número en segundos.">
+  <meta property="og:image" content="https://rifas-vibras.netlify.app/api/og">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rifas-vibras.netlify.app/api/og">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=1">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="top">
+    <button class="lang" id="btnLang" aria-label="Idioma / Language"><span data-l="es">ES</span><span data-l="en">EN</span></button>
+  </header>
+
+  <main class="wrap" id="app">
+    <section class="hero">
+      <div class="badge" id="nombreRifa">RIFA</div>
+      <h1 id="titulo">Rifa de <span class="acc">2 cifras</span></h1>
+      <p class="lead" id="lead"></p>
+      <figure class="foto-premio" id="fotoPremio" hidden><img alt="Premio de la rifa" id="fotoImg"></figure>
+      <div class="chip-loteria" id="chipLoteria"></div>
+      <div class="cuenta" id="cuenta"></div>
+    </section>
+
+    <section class="explica" id="explica"></section>
+
+    <section class="mis" id="mis" hidden>
+      <h2 data-t="misNumeros"></h2>
+      <div id="misLista"></div>
+    </section>
+
+    <section class="picker" id="picker">
+      <div class="picker-head">
+        <h2 data-t="eligeNumero"></h2>
+      </div>
+      <p class="cerrada" id="avisoCerrada" hidden data-t="cerrada"></p>
+      <div class="acciones">
+        <button class="btn-sec" id="btnAzar" data-t="azar"></button>
+        <div class="juega" id="juega"></div>
+      </div>
+      <div class="filtros">
+        <input id="buscar" inputmode="numeric" maxlength="3" autocomplete="off">
+        <div class="leyenda">
+          <span><i class="dot libre"></i><b data-t="libre"></b></span>
+          <span><i class="dot sep"></i><b data-t="separado"></b></span>
+          <span><i class="dot pag"></i><b data-t="pagado"></b></span>
+          <span class="libres" id="libres"></span>
+        </div>
+      </div>
+      <div class="rangos" id="rangos" hidden></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <footer class="pie">
+      <p class="actual" id="actualizado"></p>
+      <a class="vibras" href="https://wa.me/573117700431?text=Hola%20Harold%2C%20quiero%20una%20app%20de%20rifas%20para%20mi%20negocio" target="_blank" rel="noopener">
+        <span data-t="quieresTuya"></span>
+        <strong><span data-t="hechoPor"></span> Vibras Positivas HM</strong>
+      </a>
+      <a class="link-admin" href="/admin.html" data-t="admin"></a>
+    </footer>
+  </main>
+
+  <div class="barra" id="barra" hidden>
+    <div class="barra-in">
+      <div>
+        <div class="barra-n" id="barraN"></div>
+        <div class="barra-t" id="barraT"></div>
+      </div>
+      <div class="barra-b">
+        <button class="btn-txt" id="btnLimpiar" data-t="limpiar"></button>
+        <button class="btn-pri" id="btnSeparar" data-t="separar"></button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="dlgSeparar" class="dlg">
+    <form method="dialog" id="formSeparar">
+      <h3 data-t="separarTitulo"></h3>
+      <div class="sel-nums" id="selNums"></div>
+      <div class="total-dlg"><span data-t="total"></span> <b id="totalDlg"></b></div>
+      <label><span data-t="tuNombre"></span><input name="nombre" required maxlength="60" autocomplete="name"></label>
+      <label><span data-t="tuWhats"></span><input name="whatsapp" required inputmode="tel" maxlength="15" autocomplete="tel"></label>
+      <label><span data-t="tuCiudad"></span><input name="ciudad" maxlength="40" autocomplete="address-level2"></label>
+      <p class="err" id="errSeparar"></p>
+      <div class="dlg-b">
+        <button type="button" class="btn-sec" id="cancelSeparar" data-t="cancelar"></button>
+        <button type="submit" class="btn-pri" id="okSeparar" data-t="separar"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgGracias" class="dlg dlg-grande">
+    <div id="graciasBody"></div>
+  </dialog>
+
+  <dialog id="dlgLiberar" class="dlg">
+    <h3 data-t="liberarTitulo"></h3>
+    <p class="muted" data-t="liberarTexto"></p>
+    <div class="num-grande" id="liberarNum"></div>
+    <div class="dlg-b">
+      <button class="btn-sec" id="cancelLiberar" data-t="cancelar"></button>
+      <button class="btn-peligro" id="okLiberar" data-t="liberar"></button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/i18n.js?v=1"></script>
+  <script src="/app.js?v=1"></script>
+</body>
+</html>

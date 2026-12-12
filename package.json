@@ -1,0 +1,10 @@
+{
+  "name": "rifas-vibras",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rifas Vibras — app de rifas de Vibras Positivas HM",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.0"
+  }
+}
