@@ -165,7 +165,7 @@
 
   // ---------- CONFIG ----------
   function etiquetaPremio(pos, cifras) {
-    const ej = "6237";
+    const ej = "5325";
     const parte = ej.substr(pos, cifras);
     const tipo = pos === 0 ? "primeras" : pos + cifras >= 4 ? "últimas" : "del medio";
     return `Las ${cifras} ${tipo} (${parte})`;

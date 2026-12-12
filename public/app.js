@@ -131,7 +131,7 @@
           </div>`).join("")}</div>`;
       return;
     }
-    const ej = "6237";
+    const ej = "5325";
     $("#explica").innerHTML = `
       <div class="ejemplo"><span>${T.ejemplo}</span><b>${ej}</b></div>
       <div class="flecha"></div>
